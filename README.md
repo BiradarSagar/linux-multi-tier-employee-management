@@ -320,3 +320,13 @@ Aspiring Cloud & DevOps Engineer
 GitHub: https://github.com/BiradarSagar
 
 ---
+## 📸 Project Screenshots
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/dashboard.png.png)
+
+### Add Employee
+![Add Employee](screenshots/add-employee.png.png)
+
+### Edit Employee
+![Edit Employee](screenshots/edit-employee.png.png)
