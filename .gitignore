@@ -1,0 +1,19 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+*.log
+
+
+# Environment secrets
+.env.*
+!.env.example
+
+# Backups
+backups/
+
+# Private keys
+*.pem
+*.key
+*.backup
+*.backup

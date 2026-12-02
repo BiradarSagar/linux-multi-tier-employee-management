@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Employee{% endblock %}
+
+{% block page_heading %}Edit Employee{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <p class="welcome-label">EMPLOYEE MANAGEMENT</p>
+        <h1>Update Employee Details</h1>
+        <p class="welcome-description">
+            Modify the employee information and save the updated record.
+        </p>
+    </div>
+</section>
+
+
+<section class="form-section">
+
+    <div class="form-header">
+        <div class="form-header-icon">✎</div>
+
+        <div>
+            <h2>Edit Employee Information</h2>
+            <p>Employee ID: #{{ employee.id }}</p>
+        </div>
+    </div>
+
+
+    <form method="POST"
+          action="{{ url_for('edit_employee', employee_id=employee.id) }}"
+          class="employee-form">
+
+        <div class="form-group">
+            <label for="name">Full Name <span>*</span></label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ employee.name }}"
+                maxlength="100"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="email">Email Address <span>*</span></label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ employee.email }}"
+                maxlength="150"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="department">Department</label>
+
+            <select id="department" name="department">
+
+                <option value="">Select Department</option>
+
+                <option value="IT"
+                    {% if employee.department == "IT" %}selected{% endif %}>
+                    Information Technology
+                </option>
+
+                <option value="HR"
+                    {% if employee.department == "HR" %}selected{% endif %}>
+                    Human Resources
+                </option>
+
+                <option value="Finance"
+                    {% if employee.department == "Finance" %}selected{% endif %}>
+                    Finance
+                </option>
+
+                <option value="Marketing"
+                    {% if employee.department == "Marketing" %}selected{% endif %}>
+                    Marketing
+                </option>
+
+                <option value="Sales"
+                    {% if employee.department == "Sales" %}selected{% endif %}>
+                    Sales
+                </option>
+
+                <option value="Operations"
+                    {% if employee.department == "Operations" %}selected{% endif %}>
+                    Operations
+                </option>
+
+                <option value="Engineering"
+                    {% if employee.department == "Engineering" %}selected{% endif %}>
+                    Engineering
+                </option>
+
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="salary">Monthly Salary (₹)</label>
+
+            <input
+                type="number"
+                id="salary"
+                name="salary"
+                value="{{ employee.salary if employee.salary is not none else '' }}"
+                min="0"
+                max="99999999.99"
+                step="0.01"
+            >
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-cancel">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
+

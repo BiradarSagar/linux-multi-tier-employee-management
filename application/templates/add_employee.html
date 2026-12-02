@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Employee{% endblock %}
+
+{% block page_heading %}Add New Employee{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <p class="welcome-label">EMPLOYEE MANAGEMENT</p>
+        <h1>Register New Employee</h1>
+        <p class="welcome-description">
+            Enter employee information to add a new record to your organization.
+        </p>
+    </div>
+</section>
+
+
+<section class="form-section">
+
+    <div class="form-header">
+        <div class="form-header-icon">＋</div>
+        <div>
+            <h2>Employee Information</h2>
+            <p>Fields marked with * are required.</p>
+        </div>
+    </div>
+
+
+    <form method="POST" action="{{ url_for('add_employee') }}"
+          class="employee-form">
+
+        <div class="form-group">
+            <label for="name">Full Name <span>*</span></label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter employee full name"
+                maxlength="100"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="email">Email Address <span>*</span></label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@company.com"
+                maxlength="150"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="department">Department</label>
+
+            <select id="department" name="department">
+                <option value="">Select Department</option>
+                <option value="IT">Information Technology</option>
+                <option value="HR">Human Resources</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Operations">Operations</option>
+                <option value="Engineering">Engineering</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="salary">Monthly Salary (₹)</label>
+
+            <input
+                type="number"
+                id="salary"
+                name="salary"
+                placeholder="Enter monthly salary"
+                min="0"
+                max="99999999.99"
+                step="0.01"
+            >
+        </div>
+
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-cancel">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                + Register Employee
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
+
